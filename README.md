@@ -10,7 +10,7 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 
 ### Magic Beans
 - 16 varieties of Magic Bean, one for every chat color
-- Plant them on any log like cocoa beans
+- Find bean pods growing on tree trunks in forests, then plant them on any log like cocoa beans
 
 ### Potion Mixing
 - A new system for combining several potions' effects into one

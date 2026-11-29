@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": "potentional:bean_pods",
+  "step": "top_layer_modification"
+}
