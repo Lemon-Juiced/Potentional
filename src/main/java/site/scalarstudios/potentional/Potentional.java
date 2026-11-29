@@ -10,6 +10,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
+import site.scalarstudios.potentional.effect.PotentionalEffects;
 import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
 import site.scalarstudios.potentional.item.PotentionalItems;
 import site.scalarstudios.potentional.worldgen.PotentionalFeatures;
@@ -21,9 +22,10 @@ public class Potentional {
     public Potentional(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        // Register Blocks, Items and Worldgen
+        // Register Blocks, Items, Effects and Worldgen
         PotentionalBlocks.register(modEventBus);
         PotentionalItems.register(modEventBus);
+        PotentionalEffects.register(modEventBus);
         PotentionalFeatures.register(modEventBus);
 
         // Register Creative Tabs

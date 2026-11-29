@@ -33,5 +33,14 @@
   "block.potentional.red_magic_bean_pod": "Red Magic Bean Pod",
   "block.potentional.light_purple_magic_bean_pod": "Light Purple Magic Bean Pod",
   "block.potentional.yellow_magic_bean_pod": "Yellow Magic Bean Pod",
-  "block.potentional.white_magic_bean_pod": "White Magic Bean Pod"
+  "block.potentional.white_magic_bean_pod": "White Magic Bean Pod",
+
+  "effect.potentional.boom": "Boom",
+  "effect.potentional.giant": "Giant",
+  "effect.potentional.goop": "Goop",
+  "effect.potentional.inverted": "Inverted",
+  "effect.potentional.quake": "Quake",
+  "effect.potentional.silly": "Silly",
+  "effect.potentional.tiny": "Tiny",
+  "effect.potentional.zoomies": "Zoomies"
 }

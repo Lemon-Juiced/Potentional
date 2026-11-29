@@ -6,7 +6,14 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 ## Features
 
 ### Wacky Potion Effects
-- A whole bunch of new and unusual potion effects
+- **Boom** - Hitting the ground sets off an explosion as big as the fall damage you took. It never hurts you, and Boom I doesn't break blocks, but Boom II does
+- **Giant** - Grow bigger (1.5x, then 2x at level II)
+- **Goop** - Bounce when you land (sneak to stop) and slide around with no traction
+- **Inverted** - Your controls are reversed
+- **Quake** - Your field of view jumps to Quake Pro (110). Quake II cranks it to an absurd 170
+- **Silly** - Everything you say in chat gets a ridiculous suffix. Rumor has it Silly II is a little... uwu
+- **Tiny** - Shrink down (0.6x, then 0.36x at level II)
+- **Zoomies** - Sprint incredibly fast while burning through hunger; you can't stand still for long
 
 ### Magic Beans
 - 16 varieties of Magic Bean, one for every chat color
@@ -22,3 +29,5 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 
 ### Breathalyzer
 - Check your current Toxicity level as a percentage from 0% to 100%
+
+

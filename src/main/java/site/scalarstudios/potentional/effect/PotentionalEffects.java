@@ -1,0 +1,60 @@
+package site.scalarstudios.potentional.effect;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import site.scalarstudios.potentional.Potentional;
+
+/**
+ * Potentional's wacky potion effects.
+ *
+ * Any effect added to the potentional:bean_effects tag becomes part of the per-world bean pool.
+ * Effects that need more than attribute modifiers are handled in EffectEvents (server) and ClientEffectEvents (client).
+ */
+public class PotentionalEffects {
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Potentional.MODID);
+
+    // Hitting the ground explodes, sized by the fall damage; level II breaks blocks
+    public static final DeferredHolder<MobEffect, MobEffect> BOOM = MOB_EFFECTS.register("boom", () -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0xDC2626));
+
+    // Grow bigger: 1.5x at level I, 2x at level II, +0.5x per level after that
+    public static final DeferredHolder<MobEffect, MobEffect> GIANT = MOB_EFFECTS.register("giant", id -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0xC2410C)
+            .addAttributeModifier(Attributes.SCALE, id, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+
+    // Bounce when landing (no fall damage) and slide around with no traction
+    public static final DeferredHolder<MobEffect, MobEffect> GOOP = MOB_EFFECTS.register("goop", () -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0x84CC16));
+
+    // Movement keys and mouse look are reversed
+    public static final DeferredHolder<MobEffect, MobEffect> INVERTED = MOB_EFFECTS.register("inverted", () -> new SimpleMobEffect(MobEffectCategory.HARMFUL, 0x6366F1));
+
+    // Field of view gets cranked way up
+    public static final DeferredHolder<MobEffect, MobEffect> QUAKE = MOB_EFFECTS.register("quake", () -> new SimpleMobEffect(MobEffectCategory.HARMFUL, 0xA16207));
+
+    // Chat messages get a ridiculous suffix; level II turns them uwu
+    public static final DeferredHolder<MobEffect, MobEffect> SILLY = MOB_EFFECTS.register("silly", () -> new SillyEffect(MobEffectCategory.NEUTRAL, 0xF472B6));
+
+    // Shrink down: 0.6x at level I, 0.36x at level II, each level multiplies by 0.6 so it never hits zero
+    public static final DeferredHolder<MobEffect, MobEffect> TINY = MOB_EFFECTS.register("tiny", id -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0x67E8F9)
+            .addAttributeModifier(Attributes.SCALE, id, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, amplifier -> Math.pow(0.6, amplifier + 1) - 1.0));
+
+    // Sprint incredibly fast and burn through hunger; can't stand still
+    public static final DeferredHolder<MobEffect, MobEffect> ZOOMIES = MOB_EFFECTS.register("zoomies", id -> new ZoomiesEffect(MobEffectCategory.NEUTRAL, 0xF97316, id));
+
+    public static void register(IEventBus eventBus) {
+        MOB_EFFECTS.register(eventBus);
+    }
+
+    /**
+     * A plain effect, for effects that only apply attribute modifiers or are handled by event listeners
+     */
+    public static class SimpleMobEffect extends MobEffect {
+        public SimpleMobEffect(MobEffectCategory category, int color) {
+            super(category, color);
+        }
+    }
+}
