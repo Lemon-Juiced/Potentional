@@ -31,7 +31,9 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
+import site.scalarstudios.potentional.block.GoopTrailBlock;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
+import site.scalarstudios.potentional.block.entity.GoopTrailBlockEntity;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -40,7 +42,7 @@ import java.util.function.Supplier;
 
 /**
  * Server side behavior for effects that hook into game events: Silly, Boom,
- * and Goop's fall damage.
+ * Goop's fall damage and slime trail.
  */
 @EventBusSubscriber(modid = Potentional.MODID)
 public class EffectEvents {
@@ -104,6 +106,48 @@ public class EffectEvents {
     static void onLivingFall(LivingFallEvent event) {
         if (event.getEntity().hasEffect(PotentionalEffects.GOOP)) {
             event.setDamageMultiplier(0.0F);
+        }
+    }
+
+    /**
+     * Per-tick effects for entities on the server: the Goop slime trail
+     *
+     * @param event the entity tick event, after the tick
+     */
+    @SubscribeEvent
+    static void onEntityTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity entity) || !(entity.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (entity.onGround() && !entity.isSpectator() && entity.hasEffect(PotentionalEffects.GOOP)) {
+            leaveGoopTrail(entity, level);
+        }
+    }
+
+    /**
+     * Goop: leaves a slime trail where the entity is standing. It only goes into empty air on top of a solid block,
+     * and walking over existing trail makes it fresh again.
+     *
+     * @param entity the entity with Goop
+     * @param level the level it's in
+     */
+    private static void leaveGoopTrail(LivingEntity entity, ServerLevel level) {
+        GoopTrailBlock trail = PotentionalBlocks.GOOP_TRAIL.get();
+        BlockPos pos = entity.blockPosition();
+        BlockState state = level.getBlockState(pos);
+        if (state.is(trail)) {
+            if (state.getValue(GoopTrailBlock.AGE) > 0) {
+                level.setBlock(pos, state.setValue(GoopTrailBlock.AGE, 0), Block.UPDATE_CLIENTS);
+            }
+        } else if (trail.canPlaceAt(level, pos)) {
+            level.setBlock(pos, trail.defaultBlockState(), Block.UPDATE_ALL);
+        } else {
+            return;
+        }
+
+        // Fresh or refreshed goop belongs to whoever just walked on it
+        if (level.getBlockEntity(pos) instanceof GoopTrailBlockEntity goop) {
+            goop.setOwner(entity);
         }
     }
 

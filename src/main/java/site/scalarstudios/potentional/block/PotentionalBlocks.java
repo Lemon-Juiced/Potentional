@@ -39,6 +39,21 @@ public class PotentionalBlocks {
         MAGIC_BEAN_PODS = Collections.unmodifiableMap(pods);
     }
 
+    // Goop Trail (left behind by the Goop effect, no item)
+    public static final DeferredBlock<GoopTrailBlock> GOOP_TRAIL = BLOCKS.registerBlock(
+            "goop_trail",
+            GoopTrailBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .replaceable()
+                    .noCollision()
+                    .instabreak()
+                    .noOcclusion()
+                    .noLootTable()
+                    .sound(SoundType.SLIME_BLOCK)
+                    .pushReaction(PushReaction.POPPED)
+    );
+
     /**
      * Gets the pod block for a bean variety
      *

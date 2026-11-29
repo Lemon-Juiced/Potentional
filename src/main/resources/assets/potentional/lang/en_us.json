@@ -42,6 +42,8 @@
   "block.potentional.yellow_magic_bean_pod": "Yellow Magic Bean Pod",
   "block.potentional.white_magic_bean_pod": "White Magic Bean Pod",
 
+  "block.potentional.goop_trail": "Goop Trail",
+
   "effect.potentional.boom": "Boom",
   "effect.potentional.giant": "Giant",
   "effect.potentional.goop": "Goop",
@@ -97,6 +99,10 @@
   "tooltip.potentional.magic_bean.effect": "Essence: %s",
   "tooltip.potentional.magic_bean.inert": "Inert",
   "tooltip.potentional.magic_bean.unknown": "Unknown essence, analyze it with a Beanalyzer",
+
+  "message.potentional.gooped": "You've been gooped by %s!",
+  "message.potentional.gooped.someone": "someone",
+  "message.potentional.gooped_someone": "You gooped %s!",
 
   "message.potentional.breathalyzer.reading": "Toxicity: %s - %s",
   "message.potentional.breathalyzer.good": "You're good",

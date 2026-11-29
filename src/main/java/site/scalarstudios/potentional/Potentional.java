@@ -13,6 +13,7 @@ import site.scalarstudios.potentional.bean.BeanEffectAssignments;
 import site.scalarstudios.potentional.bean.BeanKnowledge;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
+import site.scalarstudios.potentional.block.entity.PotentionalBlockEntities;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
 import site.scalarstudios.potentional.item.PotentionalItems;
@@ -27,8 +28,9 @@ public class Potentional {
     public Potentional(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        // Register Blocks, Items, Effects, Potions, Recipes, Attachments and Worldgen
+        // Register Blocks, Block Entities, Items, Effects, Potions, Recipes, Attachments and Worldgen
         PotentionalBlocks.register(modEventBus);
+        PotentionalBlockEntities.register(modEventBus);
         PotentionalItems.register(modEventBus);
         PotentionalEffects.register(modEventBus);
         PotentionalPotions.register(modEventBus);
