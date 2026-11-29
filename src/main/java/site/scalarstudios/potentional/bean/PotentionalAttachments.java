@@ -30,6 +30,24 @@ public class PotentionalAttachments {
                     .build()
     );
 
+    // Whether an entity should be drawn upside down (Topsy Turvy II). Effects are only sent to their own player,
+    // so this flag is what lets everyone else see it. Set by the server, never saved, synced to everyone nearby.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> UPSIDE_DOWN = ATTACHMENT_TYPES.register(
+            "upside_down",
+            () -> AttachmentType.builder(() -> false)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build()
+    );
+
+    // Whether an entity has Zoomies, so everyone nearby (not just its own player) can draw its arms swinging fast.
+    // Set by the server, never saved, synced to everyone nearby.
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> ZOOMIES = ATTACHMENT_TYPES.register(
+            "zoomies",
+            () -> AttachmentType.builder(() -> false)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build()
+    );
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }

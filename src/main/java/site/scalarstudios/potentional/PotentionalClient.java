@@ -60,6 +60,20 @@ public class PotentionalClient {
     }
 
     /**
+     * Topsy Turvy II: draws flagged entities upside down, the same way a mob named "Dinnerbone" is
+     *
+     * @param event the render state modifier registration event
+     */
+    @SubscribeEvent
+    static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
+        event.registerEntityModifier(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>() {}, (entity, state) -> {
+            if (entity.hasData(PotentionalAttachments.UPSIDE_DOWN) && entity.getData(PotentionalAttachments.UPSIDE_DOWN)) {
+                state.isUpsideDown = true;
+            }
+        });
+    }
+
+    /**
      * Adds what you've learned about a Magic Bean to its tooltip
      *
      * @param event the tooltip event

@@ -8,13 +8,18 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 ### Wacky Potion Effects
 - **Anchor** - You sink in water like a stone and can't swim up. Anchor II sinks twice as fast
 - **Boom** - Hitting the ground sets off an explosion as big as the fall damage you took. It never hurts you, and Boom I doesn't break blocks, but Boom II does
+- **Dramatic** - Taking a big enough hit announces your death to the whole server... (not really). Higher levels need less damage to set it off
 - **Giant** - Grow bigger (1.5x, then 2x at level II)
 - **Goop** - Bounce when you land (sneak to stop), slide around with no traction and leave a slime trail behind you that dries up after a few seconds. Goop is infectious: anyone who steps in your trail gets gooped too and you'll hear about it (but you can't goop yourself)
 - **Incorporeal** - Walk straight through walls, but not through floors or ceilings. Watch out: if there's a hole hidden inside a wall, you'll fall in. Short, and only one level
 - **Inverted** - Your controls are reversed
+- **Pogo** - You can't stop jumping. Pogo II bounces higher
 - **Quake** - Your field of view jumps to Quake Pro (110). Quake II cranks it to an absurd 170
 - **Silly** - Everything you say in chat gets a ridiculous suffix. Rumor has it Silly II is a little... uwu
+- **Sneezy** - You sneeze at random, knocking yourself back and blowing away anyone in front of you. Sneezy II sneezes more often and harder
+- **Spinny** - You can't stop spinning, and your mouse can't turn you. Spinny II is absurd
 - **Tiny** - Shrink down (0.6x, then 0.36x at level II)
+- **Topsy Turvy** - Your screen flips upside down. At Topsy Turvy II everyone else sees you upside down too
 - **Wobble** - The world wobbles like it's made of jelly. Wobble II wobbles harder
 - **Zoomies** - Sprint incredibly fast while burning through hunger; you can't stand still for long
 
@@ -22,7 +27,7 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - 16 varieties of Magic Bean, one for every chat color
 - Find bean pods growing on tree trunks in forests, then plant them on any log like cocoa beans
 - Each world secretly ties bean varieties to potion effects, so you'll have to discover them yourself
-- Some beans are inert... for now
+- Every bean holds a different effect, and which is which changes from world to world
 
 ### Beanalyzer
 - Use it on a bean pod, or with a Magic Bean in your other hand, to reveal the bean's effect

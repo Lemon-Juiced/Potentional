@@ -41,14 +41,19 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
- * Server side behavior for effects that hook into game events: Silly, Boom, Incorporeal,
- * Goop's fall damage and slime trail, and Anchor for mobs.
+ * Server side behavior for effects that hook into game events: Silly, Boom, Dramatic, Incorporeal, Topsy Turvy II,
+ * Goop's fall damage and slime trail, and Anchor, Pogo and Spinny for mobs.
  */
 @EventBusSubscriber(modid = Potentional.MODID)
 public class EffectEvents {
     private static final float BOOM_RADIUS_PER_DAMAGE = 0.35F;
     private static final float BOOM_MIN_RADIUS = 1.0F;
     private static final float BOOM_MAX_RADIUS = 8.0F;
+
+    // Dramatic: 6 health (3 hearts) at level I, halved per level; at most one fake death every 10 seconds
+    private static final int DRAMATIC_DAMAGE = 6;
+    private static final int DRAMATIC_COOLDOWN_TICKS = 200;
+    private static final Map<UUID, Long> LAST_FAKE_DEATH = new HashMap<>();
 
     /**
      * Silly: adds a ridiculous suffix to chat messages, or uwufies them at level II
@@ -137,8 +142,8 @@ public class EffectEvents {
     }
 
     /**
-     * Per-tick effects for entities on the server: Anchor for anything that isn't a player (players move on their
-     * own client) and the Goop slime trail
+     * Per-tick effects for entities on the server: Anchor, Pogo and Spinny for anything that isn't a player
+     * (players move on their own client), the Topsy Turvy II and Zoomies flags and the Goop slime trail
      *
      * @param event the entity tick event, after the tick
      */
@@ -149,10 +154,66 @@ public class EffectEvents {
         }
         if (!(entity instanceof Player)) {
             AnchorEffect.sink(entity);
+            if (entity.onGround() && entity.hasEffect(PotentionalEffects.POGO)) {
+                entity.jumpFromGround();
+            }
+            MobEffectInstance spinny = entity.getEffect(PotentionalEffects.SPINNY);
+            if (spinny != null) {
+                // Mobs always spin the same way, picked from their id
+                SpinnyEffect.turn(entity, SpinnyEffect.spinSpeed(spinny.getAmplifier()) * (entity.getId() % 2 == 0 ? 1 : -1));
+            }
         }
+        // Effects are only sent to their own player, so flag the ones everyone else needs to see
+        MobEffectInstance topsy = entity.getEffect(PotentionalEffects.TOPSY_TURVY);
+        updateVisibleFlag(entity, PotentionalAttachments.UPSIDE_DOWN, topsy != null && topsy.getAmplifier() >= 1);
+        updateVisibleFlag(entity, PotentionalAttachments.ZOOMIES, entity.hasEffect(PotentionalEffects.ZOOMIES));
         if (entity.onGround() && !entity.isSpectator() && entity.hasEffect(PotentionalEffects.GOOP)) {
             leaveGoopTrail(entity, level);
         }
+    }
+
+    /**
+     * Sets a synced flag that lets every nearby player see an effect (Topsy Turvy II upside down, Zoomies arms),
+     * only touching it when it changes so nothing is sent every tick
+     *
+     * @param entity the entity to flag
+     * @param flag the synced flag attachment
+     * @param wanted whether the flag should be on
+     */
+    private static void updateVisibleFlag(LivingEntity entity, Supplier<AttachmentType<Boolean>> flag, boolean wanted) {
+        boolean current = entity.hasData(flag) && entity.getData(flag);
+        if (wanted != current) {
+            entity.setData(flag, wanted);
+        }
+    }
+
+    /**
+     * Dramatic: a hit that's big enough announces the player's (fake) death to everyone, ending in "(not really)".
+     * Level I needs 3 hearts of damage, level II 1.5 hearts, and level III or higher any damage at all.
+     *
+     * @param event the damage event, after damage was applied
+     */
+    @SubscribeEvent
+    static void onPlayerDamaged(LivingDamageEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive()) {
+            return;
+        }
+        MobEffectInstance dramatic = player.getEffect(PotentionalEffects.DRAMATIC);
+        if (dramatic == null) {
+            return;
+        }
+
+        float threshold = Math.max(1.0F, DRAMATIC_DAMAGE >> Math.min(dramatic.getAmplifier(), 4));
+        long now = player.level().getGameTime();
+        Long last = LAST_FAKE_DEATH.get(player.getUUID());
+        if (event.getHealthDamage() < threshold || (last != null && now - last < DRAMATIC_COOLDOWN_TICKS)) {
+            return;
+        }
+
+        LAST_FAKE_DEATH.put(player.getUUID(), now);
+        Component fakeDeath = event.getSource().getLocalizedDeathMessage(player).copy()
+                .append(Component.translatable("message.potentional.dramatic.not_really").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        player.level().getServer().getPlayerList().broadcastSystemMessage(fakeDeath, false);
     }
 
     /**

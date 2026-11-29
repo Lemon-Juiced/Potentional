@@ -21,12 +21,13 @@ import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.effect.AnchorEffect;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
+import site.scalarstudios.potentional.effect.SpinnyEffect;
 
 import java.util.List;
 
 /**
  * Client side behavior for effects that change how the game looks or how the local player moves:
- * Quake, Inverted, Goop, Zoomies, Wobble and Anchor.
+ * Quake, Inverted, Goop, Zoomies, Wobble, Anchor, Topsy Turvy, Pogo and Spinny.
  *
  * Player movement is decided on the client, so the movement effects have to live here.
  */
@@ -53,6 +54,8 @@ public class ClientEffectEvents {
     private static Vec3 preTickMotion = Vec3.ZERO;
     private static boolean wasOnGround = true;
     private static int idleTicks = 0;
+    // Spinny: 1 for right, -1 for left, 0 while not spinning
+    private static int spinDirection = 0;
 
     /**
      * Quake: cranks the field of view way up
@@ -69,16 +72,37 @@ public class ClientEffectEvents {
     }
 
     /**
-     * Inverted: flips mouse look by making the sensitivity negative with the same strength
+     * Spinny: locks the mouse so it can't turn the player at all.
+     * Inverted: flips mouse look by making the sensitivity negative with the same strength.
      *
      * @param event the player turn event
      */
     @SubscribeEvent
     static void onCalculatePlayerTurn(CalculatePlayerTurnEvent event) {
         Player player = Minecraft.getInstance().player;
-        if (player != null && player.hasEffect(PotentionalEffects.INVERTED)) {
-            // Vanilla turns sensitivity s into (s * 0.6 + 0.2)^3, so this makes the base exactly -(s * 0.6 + 0.2)
+        if (player == null) {
+            return;
+        }
+        // Vanilla turns sensitivity s into (s * 0.6 + 0.2)^3
+        if (player.hasEffect(PotentionalEffects.SPINNY)) {
+            // makes the base exactly 0, so the mouse does nothing
+            event.setMouseSensitivity(-1.0 / 3.0);
+        } else if (player.hasEffect(PotentionalEffects.INVERTED)) {
+            // makes the base exactly -(s * 0.6 + 0.2)
             event.setMouseSensitivity(-event.getMouseSensitivity() - 2.0 / 3.0);
+        }
+    }
+
+    /**
+     * Topsy Turvy: rolls the camera all the way over so the screen is upside down
+     *
+     * @param event the camera angles event
+     */
+    @SubscribeEvent
+    static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null && player.hasEffect(PotentionalEffects.TOPSY_TURVY)) {
+            event.setRoll(event.getRoll() + 180.0F);
         }
     }
 
@@ -122,19 +146,23 @@ public class ClientEffectEvents {
     }
 
     /**
-     * Remembers the local player's motion before they move, for Goop
+     * Pogo jumping, and remembering the local player's motion before they move for Goop
      *
      * @param event the player tick event, before the tick
      */
     @SubscribeEvent
     static void onPlayerTickPre(PlayerTickEvent.Pre event) {
         if (event.getEntity() instanceof LocalPlayer player) {
+            // Pogo: can't stop jumping
+            if (player.onGround() && player.hasEffect(PotentionalEffects.POGO) && !player.isInWater() && !player.isPassenger() && !player.getAbilities().flying) {
+                player.jumpFromGround();
+            }
             preTickMotion = player.getDeltaMovement();
         }
     }
 
     /**
-     * Goop sliding and bouncing, Zoomies jitter and Anchor sinking for the local player, plus Zoomies arm swinging
+     * Goop sliding and bouncing, Zoomies jitter, Anchor sinking and Spinny for the local player, plus Zoomies arm swinging
      *
      * @param event the player tick event, after the tick
      */
@@ -145,7 +173,10 @@ public class ClientEffectEvents {
             return;
         }
 
-        if (player.isSprinting() && player.hasEffect(PotentionalEffects.ZOOMIES)) {
+        // Other players' effects never reach this client, so the server's synced Zoomies flag is checked too
+        boolean zoomies = player.hasEffect(PotentionalEffects.ZOOMIES)
+                || (player.hasData(PotentionalAttachments.ZOOMIES) && player.getData(PotentionalAttachments.ZOOMIES));
+        if (player.isSprinting() && zoomies) {
             swingFaster(player.walkAnimation);
         }
 
@@ -156,6 +187,7 @@ public class ClientEffectEvents {
             }
             tickZoomiesJitter(localPlayer, noInput);
             AnchorEffect.sink(localPlayer);
+            tickSpinny(localPlayer);
             wasOnGround = localPlayer.onGround();
         }
     }
@@ -199,6 +231,23 @@ public class ClientEffectEvents {
             double push = (random.nextBoolean() ? 1 : -1) * ZOOMIES_JITTER;
             player.push(random.nextBoolean() ? push : 0.0, 0.0, random.nextBoolean() ? 0.0 : push);
         }
+    }
+
+    /**
+     * Spinny: turns the local player every tick in a direction picked when the effect starts
+     *
+     * @param player the local player
+     */
+    private static void tickSpinny(LocalPlayer player) {
+        MobEffectInstance spinny = player.getEffect(PotentionalEffects.SPINNY);
+        if (spinny == null) {
+            spinDirection = 0;
+            return;
+        }
+        if (spinDirection == 0) {
+            spinDirection = player.getRandom().nextBoolean() ? 1 : -1;
+        }
+        SpinnyEffect.turn(player, SpinnyEffect.spinSpeed(spinny.getAmplifier()) * spinDirection);
     }
 
     /**
