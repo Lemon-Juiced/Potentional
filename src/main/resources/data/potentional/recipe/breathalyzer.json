@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    " B ",
+    "IGI",
+    "IRI"
+  ],
+  "result": {
+    "id": "potentional:breathalyzer"
+  }
+}

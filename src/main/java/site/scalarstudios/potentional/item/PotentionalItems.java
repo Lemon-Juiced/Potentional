@@ -36,6 +36,9 @@ public class PotentionalItems {
     // Beanalyzer
     public static final DeferredItem<BeanalyzerItem> BEANALYZER = ITEMS.registerItem("beanalyzer", BeanalyzerItem::new, () -> new Item.Properties().durability(64));
 
+    // Breathalyzer
+    public static final DeferredItem<BreathalyzerItem> BREATHALYZER = ITEMS.registerItem("breathalyzer", BreathalyzerItem::new, () -> new Item.Properties().durability(64));
+
     // Toxicity cures (the toxicity part is handled in ToxicityEvents)
     // Emerald Apple: a Golden Apple that also clears all toxicity
     public static final DeferredItem<Item> EMERALD_APPLE = ITEMS.registerItem("emerald_apple", Item::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON).food(Foods.GOLDEN_APPLE, Consumables.GOLDEN_APPLE));

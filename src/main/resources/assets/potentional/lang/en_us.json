@@ -3,6 +3,7 @@
   "itemGroup.potentional.potions": "Potentional Potions",
 
   "item.potentional.beanalyzer": "Beanalyzer",
+  "item.potentional.breathalyzer": "Breathalyzer",
 
   "item.potentional.emerald_apple": "Emerald Apple",
   "item.potentional.copper_apple": "Copper Apple",
@@ -96,6 +97,12 @@
   "tooltip.potentional.magic_bean.effect": "Essence: %s",
   "tooltip.potentional.magic_bean.inert": "Inert",
   "tooltip.potentional.magic_bean.unknown": "Unknown essence, analyze it with a Beanalyzer",
+
+  "message.potentional.breathalyzer.reading": "Toxicity: %s - %s",
+  "message.potentional.breathalyzer.good": "You're good",
+  "message.potentional.breathalyzer.careful": "Take it easy",
+  "message.potentional.breathalyzer.warning": "You should really stop",
+  "message.potentional.breathalyzer.danger": "You're in the danger zone!",
 
   "death.attack.potentional.toxicity": "%1$s succumbed to potion toxicity",
   "death.attack.potentional.toxicity.player": "%1$s succumbed to potion toxicity while fighting %2$s"

@@ -56,6 +56,13 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - **Copper Apple** - Removes 5% Toxicity
 
 ### Breathalyzer
-- Check your current Toxicity level as a percentage from 0% to 100%
+- Use it to check your current Toxicity level as a percentage from 0% to 100%
+
+| Toxicity | Reading |
+|---|---|
+| 0% to 50% | Green: you're good |
+| Above 50% to 75% | Yellow: take it easy |
+| Above 75% to 90% | Orange: you should really stop |
+| Above 90% | Red: you're in the danger zone! |
 
 
