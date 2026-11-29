@@ -36,6 +36,12 @@ public class PotentionalItems {
     // Beanalyzer
     public static final DeferredItem<BeanalyzerItem> BEANALYZER = ITEMS.registerItem("beanalyzer", BeanalyzerItem::new, () -> new Item.Properties().durability(64));
 
+    // Toxicity cures (the toxicity part is handled in ToxicityEvents)
+    // Emerald Apple: a Golden Apple that also clears all toxicity
+    public static final DeferredItem<Item> EMERALD_APPLE = ITEMS.registerItem("emerald_apple", Item::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON).food(Foods.GOLDEN_APPLE, Consumables.GOLDEN_APPLE));
+    // Copper Apple: removes 5% toxicity, always edible so it can be used to cure on a full stomach
+    public static final DeferredItem<Item> COPPER_APPLE = ITEMS.registerItem("copper_apple", Item::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build()));
+
     /**
      * Gets the bean item for a bean variety
      *

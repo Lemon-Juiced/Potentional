@@ -22,6 +22,14 @@ public class PotentionalAttachments {
                     .build()
     );
 
+    // Hidden Toxicity meter in points out of 20; saved with the player but not kept through death and never synced
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> TOXICITY = ATTACHMENT_TYPES.register(
+            "toxicity",
+            () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT.fieldOf("toxicity"))
+                    .build()
+    );
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }

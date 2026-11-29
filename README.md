@@ -35,9 +35,25 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - A new system for combining several potions' effects into one
 
 ### Toxicity
-- Every effect you add to a potion makes it more toxic
-- Drinking toxic potions raises a hidden Toxicity meter
-- Reach 100% Toxicity and it kills you
+- Drinking a potion raises a hidden Toxicity meter (splash and lingering potions don't count)
+- Each effect adds level x (1 + whole minutes / 4) points, at 5% per point, so every effect counts but duration only matters a little
+- Mixing is the risky part: every effect past the first in the same potion adds another 5%
+- It slowly drains by 5% every 2 minutes
+
+| Potion | Toxicity |
+|---|---|
+| Normal (3:00) | 5% |
+| Long (8:00) | 15% |
+| Strong, level II (1:30) | 10% |
+| Short or instant (e.g. Healing) | 5% per level |
+| 2 normal potions mixed | 15% |
+| 3 long potions mixed | 55% |
+| 5 long potions mixed | 95% |
+| 6 long potions mixed | Death |
+
+- Reach 100% Toxicity and it kills you; dying resets it
+- **Emerald Apple** - A Golden Apple that also clears all your Toxicity
+- **Copper Apple** - Removes 5% Toxicity
 
 ### Breathalyzer
 - Check your current Toxicity level as a percentage from 0% to 100%

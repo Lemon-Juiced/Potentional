@@ -39,6 +39,8 @@ public class PotentionalCreativeTabs {
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == POTENTIONAL_TAB.get()) {
             event.accept(PotentionalItems.BEANALYZER.get());
+            event.accept(PotentionalItems.EMERALD_APPLE.get());
+            event.accept(PotentionalItems.COPPER_APPLE.get());
             for (MagicBeanVariety variety : MagicBeanVariety.values()) {
                 event.accept(PotentionalItems.bean(variety));
             }
