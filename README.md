@@ -8,6 +8,10 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 ### Wacky Potion Effects
 - A whole bunch of new and unusual potion effects
 
+### Magic Beans
+- 16 varieties of Magic Bean, one for every chat color
+- Plant them on any log like cocoa beans
+
 ### Potion Mixing
 - A new system for combining several potions' effects into one
 

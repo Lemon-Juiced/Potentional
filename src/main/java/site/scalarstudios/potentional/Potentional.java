@@ -9,6 +9,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import site.scalarstudios.potentional.block.PotentionalBlocks;
+import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
+import site.scalarstudios.potentional.item.PotentionalItems;
 
 @Mod(Potentional.MODID)
 public class Potentional {
@@ -16,6 +19,14 @@ public class Potentional {
 
     public Potentional(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+
+        // Register Blocks and Items
+        PotentionalBlocks.register(modEventBus);
+        PotentionalItems.register(modEventBus);
+
+        // Register Creative Tabs
+        PotentionalCreativeTabs.register(modEventBus);
+        modEventBus.addListener(PotentionalCreativeTabs::registerTabs);
 
         NeoForge.EVENT_BUS.register(this);
     }

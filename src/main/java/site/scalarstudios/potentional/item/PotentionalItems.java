@@ -1,0 +1,49 @@
+package site.scalarstudios.potentional.item;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import site.scalarstudios.potentional.Potentional;
+import site.scalarstudios.potentional.bean.MagicBeanVariety;
+import site.scalarstudios.potentional.block.PotentionalBlocks;
+
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
+public class PotentionalItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Potentional.MODID);
+
+    // Magic Beans (one per variety, each plants its matching pod)
+    public static final Map<MagicBeanVariety, DeferredItem<MagicBeanItem>> MAGIC_BEANS;
+
+    static {
+        Map<MagicBeanVariety, DeferredItem<MagicBeanItem>> beans = new EnumMap<>(MagicBeanVariety.class);
+        for (MagicBeanVariety variety : MagicBeanVariety.values()) {
+            beans.put(variety, ITEMS.registerItem(variety.beanId(), properties -> new MagicBeanItem(PotentionalBlocks.pod(variety), properties.useItemDescriptionPrefix())));
+        }
+        MAGIC_BEANS = Collections.unmodifiableMap(beans);
+    }
+
+    /**
+     * Gets the bean item for a bean variety
+     *
+     * @param variety the bean variety
+     * @return the variety's Magic Bean item
+     */
+    public static MagicBeanItem bean(MagicBeanVariety variety) {
+        return MAGIC_BEANS.get(variety).get();
+    }
+
+    public static void register(IEventBus eventBus) {
+        ITEMS.register(eventBus);
+    }
+}

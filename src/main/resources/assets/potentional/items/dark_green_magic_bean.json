@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "potentional:item/magic_bean",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 43520
+      }
+    ]
+  }
+}
