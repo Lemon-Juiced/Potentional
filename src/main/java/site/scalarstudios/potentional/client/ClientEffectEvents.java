@@ -19,13 +19,14 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
+import site.scalarstudios.potentional.effect.AnchorEffect;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 
 import java.util.List;
 
 /**
  * Client side behavior for effects that change how the game looks or how the local player moves:
- * Quake, Inverted, Goop, Zoomies and Wobble.
+ * Quake, Inverted, Goop, Zoomies, Wobble and Anchor.
  *
  * Player movement is decided on the client, so the movement effects have to live here.
  */
@@ -133,7 +134,7 @@ public class ClientEffectEvents {
     }
 
     /**
-     * Goop sliding and bouncing and Zoomies jitter for the local player, plus Zoomies arm swinging
+     * Goop sliding and bouncing, Zoomies jitter and Anchor sinking for the local player, plus Zoomies arm swinging
      *
      * @param event the player tick event, after the tick
      */
@@ -154,6 +155,7 @@ public class ClientEffectEvents {
                 tickGoop(localPlayer, noInput);
             }
             tickZoomiesJitter(localPlayer, noInput);
+            AnchorEffect.sink(localPlayer);
             wasOnGround = localPlayer.onGround();
         }
     }

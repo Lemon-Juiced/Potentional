@@ -42,7 +42,7 @@ import java.util.function.Supplier;
 
 /**
  * Server side behavior for effects that hook into game events: Silly, Boom,
- * Goop's fall damage and slime trail.
+ * Goop's fall damage and slime trail, and Anchor for mobs.
  */
 @EventBusSubscriber(modid = Potentional.MODID)
 public class EffectEvents {
@@ -110,7 +110,8 @@ public class EffectEvents {
     }
 
     /**
-     * Per-tick effects for entities on the server: the Goop slime trail
+     * Per-tick effects for entities on the server: Anchor for anything that isn't a player (players move on their
+     * own client) and the Goop slime trail
      *
      * @param event the entity tick event, after the tick
      */
@@ -118,6 +119,9 @@ public class EffectEvents {
     static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof LivingEntity entity) || !(entity.level() instanceof ServerLevel level)) {
             return;
+        }
+        if (!(entity instanceof Player)) {
+            AnchorEffect.sink(entity);
         }
         if (entity.onGround() && !entity.isSpectator() && entity.hasEffect(PotentionalEffects.GOOP)) {
             leaveGoopTrail(entity, level);

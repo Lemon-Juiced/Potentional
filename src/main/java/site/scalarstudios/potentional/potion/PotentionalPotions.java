@@ -32,6 +32,7 @@ public class PotentionalPotions {
     private static final int HARMFUL_LONG = 4800;
     private static final int HARMFUL_STRONG = 900;
 
+    public static final PotionSet ANCHOR = register("anchor", PotentionalEffects.ANCHOR, BASE, LONG, STRONG);
     public static final PotionSet BOOM = register("boom", PotentionalEffects.BOOM, BASE, LONG, STRONG);
     public static final PotionSet GIANT = register("giant", PotentionalEffects.GIANT, BASE, LONG, STRONG);
     public static final PotionSet GOOP = register("goop", PotentionalEffects.GOOP, BASE, LONG, 0);
@@ -42,7 +43,7 @@ public class PotentionalPotions {
     public static final PotionSet WOBBLE = register("wobble", PotentionalEffects.WOBBLE, HARMFUL_BASE, HARMFUL_LONG, HARMFUL_STRONG);
     public static final PotionSet ZOOMIES = register("zoomies", PotentionalEffects.ZOOMIES, BASE, LONG, STRONG);
 
-    public static final List<PotionSet> ALL = List.of(BOOM, GIANT, GOOP, INVERTED, QUAKE, SILLY, TINY, WOBBLE, ZOOMIES);
+    public static final List<PotionSet> ALL = List.of(ANCHOR, BOOM, GIANT, GOOP, INVERTED, QUAKE, SILLY, TINY, WOBBLE, ZOOMIES);
 
     /**
      * Registers a potion set: the base potion, its long version and optionally its strong version

@@ -44,6 +44,7 @@
 
   "block.potentional.goop_trail": "Goop Trail",
 
+  "effect.potentional.anchor": "Anchor",
   "effect.potentional.boom": "Boom",
   "effect.potentional.giant": "Giant",
   "effect.potentional.goop": "Goop",
@@ -54,6 +55,7 @@
   "effect.potentional.wobble": "Wobble",
   "effect.potentional.zoomies": "Zoomies",
 
+  "item.minecraft.potion.effect.potentional.anchor": "Potion of Anchor",
   "item.minecraft.potion.effect.potentional.boom": "Potion of Boom",
   "item.minecraft.potion.effect.potentional.giant": "Potion of Giant",
   "item.minecraft.potion.effect.potentional.goop": "Potion of Goop",
@@ -64,6 +66,7 @@
   "item.minecraft.potion.effect.potentional.wobble": "Potion of Wobble",
   "item.minecraft.potion.effect.potentional.zoomies": "Potion of Zoomies",
 
+  "item.minecraft.splash_potion.effect.potentional.anchor": "Splash Potion of Anchor",
   "item.minecraft.splash_potion.effect.potentional.boom": "Splash Potion of Boom",
   "item.minecraft.splash_potion.effect.potentional.giant": "Splash Potion of Giant",
   "item.minecraft.splash_potion.effect.potentional.goop": "Splash Potion of Goop",
@@ -74,6 +77,7 @@
   "item.minecraft.splash_potion.effect.potentional.wobble": "Splash Potion of Wobble",
   "item.minecraft.splash_potion.effect.potentional.zoomies": "Splash Potion of Zoomies",
 
+  "item.minecraft.lingering_potion.effect.potentional.anchor": "Lingering Potion of Anchor",
   "item.minecraft.lingering_potion.effect.potentional.boom": "Lingering Potion of Boom",
   "item.minecraft.lingering_potion.effect.potentional.giant": "Lingering Potion of Giant",
   "item.minecraft.lingering_potion.effect.potentional.goop": "Lingering Potion of Goop",
@@ -84,6 +88,7 @@
   "item.minecraft.lingering_potion.effect.potentional.wobble": "Lingering Potion of Wobble",
   "item.minecraft.lingering_potion.effect.potentional.zoomies": "Lingering Potion of Zoomies",
 
+  "item.minecraft.tipped_arrow.effect.potentional.anchor": "Arrow of Anchor",
   "item.minecraft.tipped_arrow.effect.potentional.boom": "Arrow of Boom",
   "item.minecraft.tipped_arrow.effect.potentional.giant": "Arrow of Giant",
   "item.minecraft.tipped_arrow.effect.potentional.goop": "Arrow of Goop",

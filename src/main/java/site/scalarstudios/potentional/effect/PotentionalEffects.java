@@ -19,6 +19,9 @@ import site.scalarstudios.potentional.Potentional;
 public class PotentionalEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Potentional.MODID);
 
+    // Sink in water like an anchor; each level doubles the sinking speed
+    public static final DeferredHolder<MobEffect, MobEffect> ANCHOR = MOB_EFFECTS.register("anchor", () -> new AnchorEffect(MobEffectCategory.NEUTRAL, 0x475569));
+
     // Hitting the ground explodes, sized by the fall damage; level II breaks blocks
     public static final DeferredHolder<MobEffect, MobEffect> BOOM = MOB_EFFECTS.register("boom", () -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0xDC2626));
 
