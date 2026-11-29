@@ -13,6 +13,7 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - **Quake** - Your field of view jumps to Quake Pro (110). Quake II cranks it to an absurd 170
 - **Silly** - Everything you say in chat gets a ridiculous suffix. Rumor has it Silly II is a little... uwu
 - **Tiny** - Shrink down (0.6x, then 0.36x at level II)
+- **Wobble** - The world wobbles like it's made of jelly. Wobble II wobbles harder
 - **Zoomies** - Sprint incredibly fast while burning through hunger; you can't stand still for long
 
 ### Magic Beans

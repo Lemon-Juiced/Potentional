@@ -21,9 +21,11 @@ import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 
+import java.util.List;
+
 /**
  * Client side behavior for effects that change how the game looks or how the local player moves:
- * Quake, Inverted, Goop and Zoomies.
+ * Quake, Inverted, Goop, Zoomies and Wobble.
  *
  * Player movement is decided on the client, so the movement effects have to live here.
  */
@@ -42,6 +44,10 @@ public class ClientEffectEvents {
     private static final int ZOOMIES_EXTRA_SWINGS = 2;
     private static final int ZOOMIES_IDLE_TICKS = 40;
     private static final double ZOOMIES_JITTER = 0.2;
+
+    // Wobble: screen shaders in assets/potentional/post_effect
+    private static final Identifier WOBBLE_SHADER = Identifier.fromNamespaceAndPath(Potentional.MODID, "wobble");
+    private static final Identifier WOBBLE_STRONG_SHADER = Identifier.fromNamespaceAndPath(Potentional.MODID, "wobble_strong");
 
     private static Vec3 preTickMotion = Vec3.ZERO;
     private static boolean wasOnGround = true;
@@ -76,7 +82,8 @@ public class ClientEffectEvents {
     }
 
     /**
-     * Inverted: swaps the local player's keyboard input for an inverted one while the effect lasts
+     * Inverted: swaps the local player's keyboard input for an inverted one while the effect lasts.
+     * Wobble: turns the wobble screen shader on and off to match the effect.
      *
      * @param event the client tick event
      */
@@ -92,6 +99,24 @@ public class ClientEffectEvents {
             player.input = new InvertedKeyboardInput(minecraft.options);
         } else if (!inverted && player.input instanceof InvertedKeyboardInput) {
             player.input = new KeyboardInput(minecraft.options);
+        }
+
+        updateWobble(player);
+    }
+
+    /**
+     * Wobble: keeps the right wobble shader in the player's active post effects (or none without the effect).
+     * The renderer applies that list every frame. Re-checked every tick, since the server can replace the list.
+     *
+     * @param player the local player
+     */
+    private static void updateWobble(LocalPlayer player) {
+        MobEffectInstance wobble = player.getEffect(PotentionalEffects.WOBBLE);
+        Identifier wanted = wobble == null ? null : (wobble.getAmplifier() >= 1 ? WOBBLE_STRONG_SHADER : WOBBLE_SHADER);
+        List<Identifier> postEffects = player.getActivePostEffects();
+        postEffects.removeIf(id -> (id.equals(WOBBLE_SHADER) || id.equals(WOBBLE_STRONG_SHADER)) && !id.equals(wanted));
+        if (wanted != null && !postEffects.contains(wanted)) {
+            postEffects.add(wanted);
         }
     }
 

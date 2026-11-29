@@ -51,6 +51,7 @@
   "effect.potentional.quake": "Quake",
   "effect.potentional.silly": "Silly",
   "effect.potentional.tiny": "Tiny",
+  "effect.potentional.wobble": "Wobble",
   "effect.potentional.zoomies": "Zoomies",
 
   "item.minecraft.potion.effect.potentional.boom": "Potion of Boom",
@@ -60,6 +61,7 @@
   "item.minecraft.potion.effect.potentional.quake": "Potion of Quake",
   "item.minecraft.potion.effect.potentional.silly": "Potion of Silly",
   "item.minecraft.potion.effect.potentional.tiny": "Potion of Tiny",
+  "item.minecraft.potion.effect.potentional.wobble": "Potion of Wobble",
   "item.minecraft.potion.effect.potentional.zoomies": "Potion of Zoomies",
 
   "item.minecraft.splash_potion.effect.potentional.boom": "Splash Potion of Boom",
@@ -69,6 +71,7 @@
   "item.minecraft.splash_potion.effect.potentional.quake": "Splash Potion of Quake",
   "item.minecraft.splash_potion.effect.potentional.silly": "Splash Potion of Silly",
   "item.minecraft.splash_potion.effect.potentional.tiny": "Splash Potion of Tiny",
+  "item.minecraft.splash_potion.effect.potentional.wobble": "Splash Potion of Wobble",
   "item.minecraft.splash_potion.effect.potentional.zoomies": "Splash Potion of Zoomies",
 
   "item.minecraft.lingering_potion.effect.potentional.boom": "Lingering Potion of Boom",
@@ -78,6 +81,7 @@
   "item.minecraft.lingering_potion.effect.potentional.quake": "Lingering Potion of Quake",
   "item.minecraft.lingering_potion.effect.potentional.silly": "Lingering Potion of Silly",
   "item.minecraft.lingering_potion.effect.potentional.tiny": "Lingering Potion of Tiny",
+  "item.minecraft.lingering_potion.effect.potentional.wobble": "Lingering Potion of Wobble",
   "item.minecraft.lingering_potion.effect.potentional.zoomies": "Lingering Potion of Zoomies",
 
   "item.minecraft.tipped_arrow.effect.potentional.boom": "Arrow of Boom",
@@ -87,6 +91,7 @@
   "item.minecraft.tipped_arrow.effect.potentional.quake": "Arrow of Quake",
   "item.minecraft.tipped_arrow.effect.potentional.silly": "Arrow of Silly",
   "item.minecraft.tipped_arrow.effect.potentional.tiny": "Arrow of Tiny",
+  "item.minecraft.tipped_arrow.effect.potentional.wobble": "Arrow of Wobble",
   "item.minecraft.tipped_arrow.effect.potentional.zoomies": "Arrow of Zoomies",
 
   "potion.potentional.mystery": "Mystery Potion",

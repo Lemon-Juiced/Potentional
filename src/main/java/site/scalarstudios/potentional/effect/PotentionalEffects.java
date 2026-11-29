@@ -42,6 +42,9 @@ public class PotentionalEffects {
     public static final DeferredHolder<MobEffect, MobEffect> TINY = MOB_EFFECTS.register("tiny", id -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0x67E8F9)
             .addAttributeModifier(Attributes.SCALE, id, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, amplifier -> Math.pow(0.6, amplifier + 1) - 1.0));
 
+    // The world wobbles like jelly (a screen shader, see ClientEffectEvents); level II wobbles harder
+    public static final DeferredHolder<MobEffect, MobEffect> WOBBLE = MOB_EFFECTS.register("wobble", () -> new SimpleMobEffect(MobEffectCategory.HARMFUL, 0xA855F7));
+
     // Sprint incredibly fast and burn through hunger; can't stand still
     public static final DeferredHolder<MobEffect, MobEffect> ZOOMIES = MOB_EFFECTS.register("zoomies", id -> new ZoomiesEffect(MobEffectCategory.NEUTRAL, 0xF97316, id));
 
