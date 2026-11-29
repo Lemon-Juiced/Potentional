@@ -45,6 +45,15 @@ public class PotentionalItems {
     // Copper Apple: removes 5% toxicity, always edible so it can be used to cure on a full stomach
     public static final DeferredItem<Item> COPPER_APPLE = ITEMS.registerItem("copper_apple", Item::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build()));
 
+    // Suspicious Potato: a potato with a potion hidden inside (see SuspiciousPotatoRecipe). It carries the potion's
+    // contents, which vanilla applies when it's eaten, and hides them from the tooltip so nobody knows what's inside.
+    // For maximum trolling it borrows vanilla's own "Potato" name (in every language); only creative players see the
+    // contents (PotentionalClient)
+    public static final DeferredItem<Item> SUSPICIOUS_POTATO = ITEMS.registerItem("suspicious_potato", Item::new, () -> new Item.Properties()
+            .food(Foods.POTATO)
+            .overrideDescription("item.minecraft.potato")
+            .component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.POTION_CONTENTS, true)));
+
     /**
      * Gets the bean item for a bean variety
      *

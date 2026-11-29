@@ -13,7 +13,8 @@ import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.item.PotentionalItems;
 
 /**
- * Raises Toxicity when a potion is drunk, and lowers it when an Emerald or Copper Apple is eaten.
+ * Raises Toxicity when a potion is drunk (or a Suspicious Potato is eaten), and lowers it when an Emerald or
+ * Copper Apple is eaten.
  */
 @EventBusSubscriber(modid = Potentional.MODID)
 public class ToxicityEvents {
@@ -45,8 +46,8 @@ public class ToxicityEvents {
         }
 
         ItemStack used = event.getItem();
-        if (used.is(Items.POTION)) {
-            // Only drinking counts; splash and lingering potions are thrown, never "used"
+        if (used.is(Items.POTION) || used.is(PotentionalItems.SUSPICIOUS_POTATO.get())) {
+            // Only drinking (or eating a potion hidden in a potato) counts; splash and lingering potions are thrown, never "used"
             PotionContents contents = used.get(DataComponents.POTION_CONTENTS);
             if (contents != null) {
                 Toxicity.add(player, Toxicity.ofPotion(contents));

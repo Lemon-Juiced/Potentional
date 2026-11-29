@@ -33,7 +33,7 @@ public class PotentionalCreativeTabs {
             .withTabsBefore(POTENTIONAL_TAB.getId())
             .build());
 
-    // Potions first, then splash, lingering and tipped arrows (the same order vanilla uses)
+    // Potions first, then splash, lingering and tipped arrows (the same order vanilla uses), then Suspicious Potatoes
     private static final List<Item> POTION_CONTAINERS = List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION, Items.TIPPED_ARROW);
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
@@ -51,6 +51,11 @@ public class PotentionalCreativeTabs {
                     for (Holder<Potion> potion : set.all()) {
                         event.accept(PotionContents.createItemStack(container, potion));
                     }
+                }
+            }
+            for (PotentionalPotions.PotionSet set : PotentionalPotions.ALL) {
+                for (Holder<Potion> potion : set.all()) {
+                    event.accept(PotionContents.createItemStack(PotentionalItems.SUSPICIOUS_POTATO.get(), potion));
                 }
             }
         }

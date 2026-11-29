@@ -74,7 +74,8 @@ public class PotentionalClient {
     }
 
     /**
-     * Adds what you've learned about a Magic Bean to its tooltip
+     * Adds Potentional's tooltip lines: what you've learned about a Magic Bean, and (for creative players only)
+     * what's hidden inside a Suspicious Potato
      *
      * @param event the tooltip event
      */
@@ -87,6 +88,12 @@ public class PotentionalClient {
         ItemStack stack = event.getItemStack();
         if (stack.getItem() instanceof MagicBeanItem bean) {
             event.getToolTip().add(1, beanLine(player, bean));
+        } else if (stack.is(PotentionalItems.SUSPICIOUS_POTATO.get()) && player.isCreative()) {
+            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+            if (contents != null) {
+                event.getToolTip().add(Component.translatable("tooltip.potentional.suspicious_potato.hidden").withStyle(ChatFormatting.GRAY));
+                contents.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), stack);
+            }
         }
     }
 

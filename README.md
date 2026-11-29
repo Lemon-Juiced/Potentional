@@ -39,6 +39,12 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - Just like vanilla: redstone makes it last longer, glowstone makes it stronger (but not both), gunpowder makes it splash and dragon's breath makes it linger
 - All of them have their own creative tab
 
+### Suspicious Potato
+- Craft any potion with a potato to hide the potion inside it (you get the glass bottle back)
+- It's called Potato, looks exactly like one and doesn't say what's inside, but whoever eats it gets every effect the potion had, multi-effect potions included
+- Players in creative mode can see what's hidden inside
+- Eating one counts as drinking the potion for Toxicity
+
 ### Potion Mixing
 - A new system for combining several potions' effects into one
 

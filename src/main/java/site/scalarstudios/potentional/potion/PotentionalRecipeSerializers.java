@@ -14,6 +14,9 @@ public class PotentionalRecipeSerializers {
     // Awkward Potion + Magic Bean, using this world's secret bean effects
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BrewingRecipe>> BEAN_BREWING = RECIPE_SERIALIZERS.register("bean_brewing", () -> BeanBrewingRecipe.SERIALIZER);
 
+    // Potion + Potato = Suspicious Potato
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SuspiciousPotatoRecipe>> SUSPICIOUS_POTATO = RECIPE_SERIALIZERS.register("suspicious_potato", () -> SuspiciousPotatoRecipe.SERIALIZER);
+
     public static void register(IEventBus eventBus) {
         RECIPE_SERIALIZERS.register(eventBus);
     }

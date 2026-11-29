@@ -144,6 +144,8 @@
   "message.potentional.gooped.someone": "someone",
   "message.potentional.gooped_someone": "You gooped %s!",
 
+  "tooltip.potentional.suspicious_potato.hidden": "Hidden potion:",
+
   "message.potentional.dramatic.not_really": " (not really)",
 
   "message.potentional.breathalyzer.reading": "Toxicity: %s - %s",
