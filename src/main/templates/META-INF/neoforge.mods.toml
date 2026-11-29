@@ -1,0 +1,26 @@
+# License
+license="${mod_license}"
+
+# Mod Information
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+#logoFile="potentional.png"
+authors="Lemon_Juiced"
+description='''Wacky new potion effects, potion mixing, and the dangers of Toxicity.'''
+
+# Dependencies
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

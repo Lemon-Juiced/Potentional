@@ -1,25 +1,20 @@
+# Potentional
+***Wacky potions, potion mixing, and the dangers of Toxicity for Minecraft 26.3+***
 
-Installation information
-=======
+Potentional adds a bunch of new, wacky potion effects, plus a new system for mixing potions together. Be careful, though: the more you mix, the more dangerous it gets.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Features
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+### Wacky Potion Effects
+- A whole bunch of new and unusual potion effects
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+### Potion Mixing
+- A new system for combining several potions' effects into one
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+### Toxicity
+- Every effect you add to a potion makes it more toxic
+- Drinking toxic potions raises a hidden Toxicity meter
+- Reach 100% Toxicity and it kills you
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+### Breathalyzer
+- Check your current Toxicity level as a percentage from 0% to 100%
