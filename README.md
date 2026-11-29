@@ -83,5 +83,3 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 | Above 50% to 75% | Yellow: take it easy |
 | Above 75% to 90% | Orange: you should really stop |
 | Above 90% | Red: you're in the danger zone! |
-
-
