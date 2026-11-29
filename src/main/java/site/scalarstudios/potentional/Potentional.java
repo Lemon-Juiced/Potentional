@@ -16,6 +16,8 @@ import site.scalarstudios.potentional.block.PotentionalBlocks;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
 import site.scalarstudios.potentional.item.PotentionalItems;
+import site.scalarstudios.potentional.potion.PotentionalPotions;
+import site.scalarstudios.potentional.potion.PotentionalRecipeSerializers;
 import site.scalarstudios.potentional.worldgen.PotentionalFeatures;
 
 @Mod(Potentional.MODID)
@@ -25,10 +27,12 @@ public class Potentional {
     public Potentional(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        // Register Blocks, Items, Effects, Attachments and Worldgen
+        // Register Blocks, Items, Effects, Potions, Recipes, Attachments and Worldgen
         PotentionalBlocks.register(modEventBus);
         PotentionalItems.register(modEventBus);
         PotentionalEffects.register(modEventBus);
+        PotentionalPotions.register(modEventBus);
+        PotentionalRecipeSerializers.register(modEventBus);
         PotentionalAttachments.register(modEventBus);
         PotentionalFeatures.register(modEventBus);
 

@@ -1,5 +1,6 @@
 {
   "itemGroup.potentional": "Potentional",
+  "itemGroup.potentional.potions": "Potentional Potions",
 
   "item.potentional.beanalyzer": "Beanalyzer",
 
@@ -45,6 +46,44 @@
   "effect.potentional.silly": "Silly",
   "effect.potentional.tiny": "Tiny",
   "effect.potentional.zoomies": "Zoomies",
+
+  "item.minecraft.potion.effect.potentional.boom": "Potion of Boom",
+  "item.minecraft.potion.effect.potentional.giant": "Potion of Giant",
+  "item.minecraft.potion.effect.potentional.goop": "Potion of Goop",
+  "item.minecraft.potion.effect.potentional.inverted": "Potion of Inverted",
+  "item.minecraft.potion.effect.potentional.quake": "Potion of Quake",
+  "item.minecraft.potion.effect.potentional.silly": "Potion of Silly",
+  "item.minecraft.potion.effect.potentional.tiny": "Potion of Tiny",
+  "item.minecraft.potion.effect.potentional.zoomies": "Potion of Zoomies",
+
+  "item.minecraft.splash_potion.effect.potentional.boom": "Splash Potion of Boom",
+  "item.minecraft.splash_potion.effect.potentional.giant": "Splash Potion of Giant",
+  "item.minecraft.splash_potion.effect.potentional.goop": "Splash Potion of Goop",
+  "item.minecraft.splash_potion.effect.potentional.inverted": "Splash Potion of Inverted",
+  "item.minecraft.splash_potion.effect.potentional.quake": "Splash Potion of Quake",
+  "item.minecraft.splash_potion.effect.potentional.silly": "Splash Potion of Silly",
+  "item.minecraft.splash_potion.effect.potentional.tiny": "Splash Potion of Tiny",
+  "item.minecraft.splash_potion.effect.potentional.zoomies": "Splash Potion of Zoomies",
+
+  "item.minecraft.lingering_potion.effect.potentional.boom": "Lingering Potion of Boom",
+  "item.minecraft.lingering_potion.effect.potentional.giant": "Lingering Potion of Giant",
+  "item.minecraft.lingering_potion.effect.potentional.goop": "Lingering Potion of Goop",
+  "item.minecraft.lingering_potion.effect.potentional.inverted": "Lingering Potion of Inverted",
+  "item.minecraft.lingering_potion.effect.potentional.quake": "Lingering Potion of Quake",
+  "item.minecraft.lingering_potion.effect.potentional.silly": "Lingering Potion of Silly",
+  "item.minecraft.lingering_potion.effect.potentional.tiny": "Lingering Potion of Tiny",
+  "item.minecraft.lingering_potion.effect.potentional.zoomies": "Lingering Potion of Zoomies",
+
+  "item.minecraft.tipped_arrow.effect.potentional.boom": "Arrow of Boom",
+  "item.minecraft.tipped_arrow.effect.potentional.giant": "Arrow of Giant",
+  "item.minecraft.tipped_arrow.effect.potentional.goop": "Arrow of Goop",
+  "item.minecraft.tipped_arrow.effect.potentional.inverted": "Arrow of Inverted",
+  "item.minecraft.tipped_arrow.effect.potentional.quake": "Arrow of Quake",
+  "item.minecraft.tipped_arrow.effect.potentional.silly": "Arrow of Silly",
+  "item.minecraft.tipped_arrow.effect.potentional.tiny": "Arrow of Tiny",
+  "item.minecraft.tipped_arrow.effect.potentional.zoomies": "Arrow of Zoomies",
+
+  "potion.potentional.mystery": "Mystery Potion",
 
   "message.potentional.beanalyzer.effect": "The %s holds the essence of %s",
   "message.potentional.beanalyzer.inert": "The %s is inert... for now",

@@ -1,0 +1,25 @@
+{
+  "type": "potentional:bean_brewing",
+  "input": {
+    "item": [
+      "minecraft:potion",
+      "minecraft:splash_potion",
+      "minecraft:lingering_potion"
+    ],
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "potion.potentional.mystery",
+        "italic": false
+      }
+    },
+    "id": "minecraft:potion"
+  },
+  "reagent": {
+    "item": "#potentional:magic_beans"
+  }
+}

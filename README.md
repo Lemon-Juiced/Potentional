@@ -26,6 +26,11 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - Beans you've analyzed show their effect in their tooltip
 - Don't bother trying it on a Cocoa Bean
 
+### Potions
+- Brew an Awkward Potion with a Magic Bean to make that bean's potion (inert beans won't brew)
+- Just like vanilla: redstone makes it last longer, glowstone makes it stronger (but not both), gunpowder makes it splash and dragon's breath makes it linger
+- All of them have their own creative tab
+
 ### Potion Mixing
 - A new system for combining several potions' effects into one
 

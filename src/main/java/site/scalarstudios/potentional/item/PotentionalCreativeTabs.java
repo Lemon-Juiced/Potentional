@@ -15,6 +15,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.potentional.Potentional;
 import site.scalarstudios.potentional.bean.MagicBeanVariety;
+import site.scalarstudios.potentional.potion.PotentionalPotions;
 
 import java.util.List;
 
@@ -26,11 +27,28 @@ public class PotentionalCreativeTabs {
             .icon(() -> new ItemStack(PotentionalItems.bean(MagicBeanVariety.LIGHT_PURPLE)))
             .build());
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POTIONS_TAB = CREATIVE_MODE_TABS.register("potions", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.potentional.potions"))
+            .icon(() -> PotionContents.createItemStack(Items.POTION, PotentionalPotions.SILLY.base()))
+            .withTabsBefore(POTENTIONAL_TAB.getId())
+            .build());
+
+    // Potions first, then splash, lingering and tipped arrows (the same order vanilla uses)
+    private static final List<Item> POTION_CONTAINERS = List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION, Items.TIPPED_ARROW);
+
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == POTENTIONAL_TAB.get()) {
             event.accept(PotentionalItems.BEANALYZER.get());
             for (MagicBeanVariety variety : MagicBeanVariety.values()) {
                 event.accept(PotentionalItems.bean(variety));
+            }
+        } else if (event.getTab() == POTIONS_TAB.get()) {
+            for (Item container : POTION_CONTAINERS) {
+                for (PotentionalPotions.PotionSet set : PotentionalPotions.ALL) {
+                    for (Holder<Potion> potion : set.all()) {
+                        event.accept(PotionContents.createItemStack(container, potion));
+                    }
+                }
             }
         }
     }
