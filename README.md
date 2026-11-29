@@ -10,6 +10,7 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - **Boom** - Hitting the ground sets off an explosion as big as the fall damage you took. It never hurts you, and Boom I doesn't break blocks, but Boom II does
 - **Giant** - Grow bigger (1.5x, then 2x at level II)
 - **Goop** - Bounce when you land (sneak to stop), slide around with no traction and leave a slime trail behind you that dries up after a few seconds. Goop is infectious: anyone who steps in your trail gets gooped too and you'll hear about it (but you can't goop yourself)
+- **Incorporeal** - Walk straight through walls, but not through floors or ceilings. Watch out: if there's a hole hidden inside a wall, you'll fall in. Short, and only one level
 - **Inverted** - Your controls are reversed
 - **Quake** - Your field of view jumps to Quake Pro (110). Quake II cranks it to an absurd 170
 - **Silly** - Everything you say in chat gets a ridiculous suffix. Rumor has it Silly II is a little... uwu

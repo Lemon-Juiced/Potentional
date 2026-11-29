@@ -32,6 +32,9 @@ public class PotentionalEffects {
     // Bounce when landing (no fall damage) and slide around with no traction
     public static final DeferredHolder<MobEffect, MobEffect> GOOP = MOB_EFFECTS.register("goop", () -> new SimpleMobEffect(MobEffectCategory.NEUTRAL, 0x84CC16));
 
+    // Walk through blocks sideways (but not up or down); a single level, short effect
+    public static final DeferredHolder<MobEffect, MobEffect> INCORPOREAL = MOB_EFFECTS.register("incorporeal", () -> new IncorporealEffect(MobEffectCategory.NEUTRAL, 0xC7D2FE));
+
     // Movement keys and mouse look are reversed
     public static final DeferredHolder<MobEffect, MobEffect> INVERTED = MOB_EFFECTS.register("inverted", () -> new SimpleMobEffect(MobEffectCategory.HARMFUL, 0x6366F1));
 

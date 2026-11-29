@@ -10,6 +10,10 @@ displayName="${mod_name}"
 authors="Lemon_Juiced"
 description='''Wacky new potion effects, potion mixing, and the dangers of Toxicity.'''
 
+# Mixins
+[[mixins]]
+    config="${mod_id}.mixins.json"
+
 # Dependencies
 [[dependencies.${mod_id}]]
     modId="neoforge"

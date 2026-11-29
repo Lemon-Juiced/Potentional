@@ -41,7 +41,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
- * Server side behavior for effects that hook into game events: Silly, Boom,
+ * Server side behavior for effects that hook into game events: Silly, Boom, Incorporeal,
  * Goop's fall damage and slime trail, and Anchor for mobs.
  */
 @EventBusSubscriber(modid = Potentional.MODID)
@@ -106,6 +106,33 @@ public class EffectEvents {
     static void onLivingFall(LivingFallEvent event) {
         if (event.getEntity().hasEffect(PotentionalEffects.GOOP)) {
             event.setDamageMultiplier(0.0F);
+        }
+    }
+
+    /**
+     * Incorporeal: the server checks every move a player makes and pulls them back if they end up inside a block.
+     * Marking the player as having no physics between ticks lets those moves through. Player.tick resets it at the
+     * start of every tick, so it stops on its own once the effect ends.
+     *
+     * @param event the player tick event, after the tick
+     */
+    @SubscribeEvent
+    static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide() && IncorporealEffect.isIncorporeal(player)) {
+            player.noPhysics = true;
+        }
+    }
+
+    /**
+     * Incorporeal: no suffocating while walking through walls
+     *
+     * @param event the incoming damage event
+     */
+    @SubscribeEvent
+    static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (event.getSource().is(DamageTypes.IN_WALL) && event.getEntity() instanceof Player player && IncorporealEffect.isIncorporeal(player)) {
+            event.setCanceled(true);
         }
     }
 
