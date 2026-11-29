@@ -8,7 +8,9 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import site.scalarstudios.potentional.bean.BeanEffectAssignments;
+import site.scalarstudios.potentional.bean.BeanKnowledge;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
@@ -38,5 +40,8 @@ public class Potentional {
     private void commonSetup(FMLCommonSetupEvent event) {}
 
     @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {}
+    public void onServerStarted(ServerStartedEvent event) {
+        // Roll this world's secret bean effects up front (and pick up any newly added effects)
+        BeanEffectAssignments.get(event.getServer());
+    }
 }

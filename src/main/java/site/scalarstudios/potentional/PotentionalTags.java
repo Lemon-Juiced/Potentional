@@ -13,6 +13,11 @@ public class PotentionalTags {
     public static final TagKey<Block> SUPPORTS_MAGIC_BEANS = TagKey.create(Registries.BLOCK, id("supports_magic_beans"));
 
     /**
+     * The pool of effects that get secretly assigned to bean varieties in each world
+     */
+    public static final TagKey<MobEffect> BEAN_EFFECTS = TagKey.create(Registries.MOB_EFFECT, id("bean_effects"));
+
+    /**
      * Creates an identifier in the Potentional namespace
      *
      * @param path the identifier path

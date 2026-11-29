@@ -25,6 +25,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import site.scalarstudios.potentional.bean.BeanKnowledge;
 import site.scalarstudios.potentional.bean.MagicBeanVariety;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
 import site.scalarstudios.potentional.item.MagicBeanItem;
