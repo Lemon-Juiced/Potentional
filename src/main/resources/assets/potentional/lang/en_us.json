@@ -25,6 +25,8 @@
   "item.potentional.yellow_magic_bean": "Yellow Magic Bean",
   "item.potentional.white_magic_bean": "White Magic Bean",
 
+  "block.potentional.potion_mixer": "Potion Mixer",
+
   "block.potentional.black_magic_bean_pod": "Black Magic Bean Pod",
   "block.potentional.dark_blue_magic_bean_pod": "Dark Blue Magic Bean Pod",
   "block.potentional.dark_green_magic_bean_pod": "Dark Green Magic Bean Pod",
@@ -130,6 +132,14 @@
   "item.minecraft.tipped_arrow.effect.potentional.zoomies": "Arrow of Zoomies",
 
   "potion.potentional.mystery": "Mystery Potion",
+
+  "item.minecraft.potion.effect.potentional.mixed": "Mixed Potion",
+  "item.minecraft.splash_potion.effect.potentional.mixed": "Splash Mixed Potion",
+  "item.minecraft.lingering_potion.effect.potentional.mixed": "Lingering Mixed Potion",
+  "item.minecraft.tipped_arrow.effect.potentional.mixed": "Arrow of Mixed Potion",
+
+  "container.potentional.potion_mixer": "Potion Mixer",
+  "jei.potentional.potion_mixing": "Potion Mixing",
 
   "message.potentional.beanalyzer.effect": "The %s holds the essence of %s",
   "message.potentional.beanalyzer.inert": "The %s is inert... for now",

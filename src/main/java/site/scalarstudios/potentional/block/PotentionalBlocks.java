@@ -54,6 +54,17 @@ public class PotentionalBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    // Potion Mixer (mixes two potions into two of a mixed potion, see PotionMixerBlockEntity)
+    public static final DeferredBlock<PotionMixerBlock> POTION_MIXER = BLOCKS.registerBlock(
+            "potion_mixer",
+            PotionMixerBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)
+    );
+
     /**
      * Gets the pod block for a bean variety
      *

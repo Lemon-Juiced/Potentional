@@ -38,6 +38,7 @@ public class PotentionalCreativeTabs {
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == POTENTIONAL_TAB.get()) {
+            event.accept(PotentionalItems.POTION_MIXER.get());
             event.accept(PotentionalItems.BEANALYZER.get());
             event.accept(PotentionalItems.BREATHALYZER.get());
             event.accept(PotentionalItems.EMERALD_APPLE.get());

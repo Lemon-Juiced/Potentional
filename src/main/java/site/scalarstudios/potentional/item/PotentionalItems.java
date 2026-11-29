@@ -36,6 +36,9 @@ public class PotentionalItems {
     // Beanalyzer
     public static final DeferredItem<BeanalyzerItem> BEANALYZER = ITEMS.registerItem("beanalyzer", BeanalyzerItem::new, () -> new Item.Properties().durability(64));
 
+    // Potion Mixer
+    public static final DeferredItem<BlockItem> POTION_MIXER = ITEMS.registerItem("potion_mixer", properties -> new BlockItem(PotentionalBlocks.POTION_MIXER.get(), properties.useBlockDescriptionPrefix()));
+
     // Breathalyzer
     public static final DeferredItem<BreathalyzerItem> BREATHALYZER = ITEMS.registerItem("breathalyzer", BreathalyzerItem::new, () -> new Item.Properties().durability(64));
 

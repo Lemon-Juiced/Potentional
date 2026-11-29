@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "potentional:block/potion_mixer_side",
+    "top": "potentional:block/potion_mixer_top",
+    "bottom": "potentional:block/potion_mixer_top"
+  }
+}

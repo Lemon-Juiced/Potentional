@@ -46,7 +46,12 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - Eating one counts as drinking the potion for Toxicity
 
 ### Potion Mixing
-- A new system for combining several potions' effects into one
+- Craft a **Potion Mixer**: copper ingots around a brewing stand, with glass on top
+- Put two potions in and, a few seconds later, two potions come out with both of their effects. It costs nothing to run
+- A potion can hold up to 3 effects. Mixing has to add a new effect, and if both potions share one, the stronger version is kept (so you can't make a potion that's both longer and stronger)
+- Both potions have to be the same kind: drinkable, splash or lingering
+- Works with vanilla potions too, and hoppers can feed it from the top and sides and empty it from the bottom
+- JEI shows example mixes
 
 ### Toxicity
 - Drinking a potion raises a hidden Toxicity meter (splash and lingering potions don't count)

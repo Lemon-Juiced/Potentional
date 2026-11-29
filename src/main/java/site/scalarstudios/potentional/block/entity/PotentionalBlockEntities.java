@@ -16,6 +16,9 @@ public class PotentionalBlockEntities {
     // Goop Trail (remembers who left it)
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GoopTrailBlockEntity>> GOOP_TRAIL = BLOCK_ENTITIES.register("goop_trail", () -> new BlockEntityType<>(GoopTrailBlockEntity::new, Set.of(PotentionalBlocks.GOOP_TRAIL.get())));
 
+    // Potion Mixer (holds the potions being mixed)
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PotionMixerBlockEntity>> POTION_MIXER = BLOCK_ENTITIES.register("potion_mixer", () -> new BlockEntityType<>(PotionMixerBlockEntity::new, Set.of(PotentionalBlocks.POTION_MIXER.get())));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

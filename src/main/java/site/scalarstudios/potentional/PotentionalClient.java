@@ -29,8 +29,10 @@ import site.scalarstudios.potentional.bean.BeanKnowledge;
 import site.scalarstudios.potentional.bean.MagicBeanVariety;
 import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
+import site.scalarstudios.potentional.client.PotionMixerScreen;
 import site.scalarstudios.potentional.item.MagicBeanItem;
 import site.scalarstudios.potentional.item.PotentionalItems;
+import site.scalarstudios.potentional.menu.PotentionalMenuTypes;
 
 import java.util.List;
 
@@ -57,6 +59,16 @@ public class PotentionalClient {
                     PotentionalBlocks.pod(variety)
             );
         }
+    }
+
+    /**
+     * Connects the Potion Mixer's menu to its screen
+     *
+     * @param event the menu screen registration event
+     */
+    @SubscribeEvent
+    static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(PotentionalMenuTypes.POTION_MIXER.get(), PotionMixerScreen::new);
     }
 
     /**
