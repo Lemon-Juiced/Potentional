@@ -28,6 +28,7 @@ public class PotentionalCreativeTabs {
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == POTENTIONAL_TAB.get()) {
+            event.accept(PotentionalItems.BEANALYZER.get());
             for (MagicBeanVariety variety : MagicBeanVariety.values()) {
                 event.accept(PotentionalItems.bean(variety));
             }

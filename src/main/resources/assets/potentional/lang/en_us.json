@@ -1,6 +1,8 @@
 {
   "itemGroup.potentional": "Potentional",
 
+  "item.potentional.beanalyzer": "Beanalyzer",
+
   "item.potentional.black_magic_bean": "Black Magic Bean",
   "item.potentional.dark_blue_magic_bean": "Dark Blue Magic Bean",
   "item.potentional.dark_green_magic_bean": "Dark Green Magic Bean",
@@ -42,5 +44,14 @@
   "effect.potentional.quake": "Quake",
   "effect.potentional.silly": "Silly",
   "effect.potentional.tiny": "Tiny",
-  "effect.potentional.zoomies": "Zoomies"
+  "effect.potentional.zoomies": "Zoomies",
+
+  "message.potentional.beanalyzer.effect": "The %s holds the essence of %s",
+  "message.potentional.beanalyzer.inert": "The %s is inert... for now",
+  "message.potentional.beanalyzer.cocoa": "Nice try... but that's a Cocoa Bean",
+  "message.potentional.beanalyzer.no_bean": "Hold a Magic Bean in your other hand, or use the Beanalyzer on a bean pod",
+
+  "tooltip.potentional.magic_bean.effect": "Essence: %s",
+  "tooltip.potentional.magic_bean.inert": "Inert",
+  "tooltip.potentional.magic_bean.unknown": "Unknown essence, analyze it with a Beanalyzer"
 }

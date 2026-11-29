@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import site.scalarstudios.potentional.Potentional;
+import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 
 /**

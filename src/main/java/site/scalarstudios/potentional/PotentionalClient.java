@@ -27,6 +27,7 @@ import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEve
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import site.scalarstudios.potentional.bean.BeanKnowledge;
 import site.scalarstudios.potentional.bean.MagicBeanVariety;
+import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
 import site.scalarstudios.potentional.item.MagicBeanItem;
 import site.scalarstudios.potentional.item.PotentionalItems;
@@ -56,5 +57,43 @@ public class PotentionalClient {
                     PotentionalBlocks.pod(variety)
             );
         }
+    }
+
+    /**
+     * Adds what you've learned about a Magic Bean to its tooltip
+     *
+     * @param event the tooltip event
+     */
+    @SubscribeEvent
+    static void onItemTooltip(ItemTooltipEvent event) {
+        Player player = event.getEntity();
+        if (player == null) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (stack.getItem() instanceof MagicBeanItem bean) {
+            event.getToolTip().add(1, beanLine(player, bean));
+        }
+    }
+
+    /**
+     * Builds the tooltip line for a Magic Bean from what the player has discovered with a Beanalyzer
+     *
+     * @param player the player looking at the tooltip
+     * @param bean the bean item
+     * @return the bean's effect, inert, or unknown line
+     */
+    private static Component beanLine(Player player, MagicBeanItem bean) {
+        BeanKnowledge knowledge = player.getData(PotentionalAttachments.BEAN_KNOWLEDGE);
+        return knowledge.get(bean.getVariety())
+                .map(effectId -> {
+                    if (effectId.equals(BeanKnowledge.INERT)) {
+                        return (Component) Component.translatable("tooltip.potentional.magic_bean.inert").withStyle(ChatFormatting.DARK_GRAY);
+                    }
+                    MobEffect effect = BuiltInRegistries.MOB_EFFECT.getValue(effectId);
+                    Component effectName = effect != null ? effect.getDisplayName() : Component.literal(effectId.toString());
+                    return Component.translatable("tooltip.potentional.magic_bean.effect", effectName).withStyle(ChatFormatting.LIGHT_PURPLE);
+                })
+                .orElseGet(() -> Component.translatable("tooltip.potentional.magic_bean.unknown").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }
 }

@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import site.scalarstudios.potentional.bean.BeanEffectAssignments;
 import site.scalarstudios.potentional.bean.BeanKnowledge;
+import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
 import site.scalarstudios.potentional.effect.PotentionalEffects;
 import site.scalarstudios.potentional.item.PotentionalCreativeTabs;
@@ -24,10 +25,11 @@ public class Potentional {
     public Potentional(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        // Register Blocks, Items, Effects and Worldgen
+        // Register Blocks, Items, Effects, Attachments and Worldgen
         PotentionalBlocks.register(modEventBus);
         PotentionalItems.register(modEventBus);
         PotentionalEffects.register(modEventBus);
+        PotentionalAttachments.register(modEventBus);
         PotentionalFeatures.register(modEventBus);
 
         // Register Creative Tabs
@@ -43,5 +45,19 @@ public class Potentional {
     public void onServerStarted(ServerStartedEvent event) {
         // Roll this world's secret bean effects up front (and pick up any newly added effects)
         BeanEffectAssignments.get(event.getServer());
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        // Forget discoveries that no longer match this world's assignments (e.g. a new effect went to a bean that was inert)
+        BeanEffectAssignments assignments = BeanEffectAssignments.get(player.level().getServer());
+        BeanKnowledge knowledge = player.getData(PotentionalAttachments.BEAN_KNOWLEDGE);
+        BeanKnowledge current = knowledge.retain((variety, effect) -> assignments.getEffectId(variety).equals(effect));
+        if (!current.equals(knowledge)) {
+            player.setData(PotentionalAttachments.BEAN_KNOWLEDGE, current);
+        }
     }
 }

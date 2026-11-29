@@ -21,6 +21,11 @@ Potentional adds a bunch of new, wacky potion effects, plus a new system for mix
 - Each world secretly ties bean varieties to potion effects, so you'll have to discover them yourself
 - Some beans are inert... for now
 
+### Beanalyzer
+- Use it on a bean pod, or with a Magic Bean in your other hand, to reveal the bean's effect
+- Beans you've analyzed show their effect in their tooltip
+- Don't bother trying it on a Cocoa Bean
+
 ### Potion Mixing
 - A new system for combining several potions' effects into one
 

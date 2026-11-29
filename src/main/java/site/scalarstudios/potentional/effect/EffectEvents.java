@@ -30,6 +30,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import site.scalarstudios.potentional.Potentional;
+import site.scalarstudios.potentional.bean.PotentionalAttachments;
 import site.scalarstudios.potentional.block.PotentionalBlocks;
 
 import java.util.HashMap;

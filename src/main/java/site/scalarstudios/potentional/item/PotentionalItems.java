@@ -33,6 +33,9 @@ public class PotentionalItems {
         MAGIC_BEANS = Collections.unmodifiableMap(beans);
     }
 
+    // Beanalyzer
+    public static final DeferredItem<BeanalyzerItem> BEANALYZER = ITEMS.registerItem("beanalyzer", BeanalyzerItem::new, () -> new Item.Properties().durability(64));
+
     /**
      * Gets the bean item for a bean variety
      *
